@@ -25,7 +25,7 @@ GET	`/api/admin/inventory/low-stock`	Ingrédients en stock bas
 Installation
 ```bash
 npm install
-cp .env.example .env
+copy .env.example .env
 # Renseigner DB_* et SESSION_SECRET dans .env
 mysql -u root -p < sql/schema.sql
 npm run dev

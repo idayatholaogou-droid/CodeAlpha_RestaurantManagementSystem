@@ -1,9 +1,7 @@
--- CodeAlpha - Task 3 : Restaurant Management System
 
 CREATE DATABASE IF NOT EXISTS restaurant_management CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE restaurant_management;
 
--- Administrateurs (gérants / personnel)
 CREATE TABLE IF NOT EXISTS admins (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(100) NOT NULL,
@@ -12,7 +10,7 @@ CREATE TABLE IF NOT EXISTS admins (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- Menu
+
 CREATE TABLE IF NOT EXISTS menu_items (
   id INT AUTO_INCREMENT PRIMARY KEY,
   name VARCHAR(150) NOT NULL,
@@ -23,7 +21,6 @@ CREATE TABLE IF NOT EXISTS menu_items (
   created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- Tables du restaurant
 CREATE TABLE IF NOT EXISTS restaurant_tables (
   id INT AUTO_INCREMENT PRIMARY KEY,
   table_number INT NOT NULL UNIQUE,
@@ -31,7 +28,6 @@ CREATE TABLE IF NOT EXISTS restaurant_tables (
   status ENUM('available', 'reserved', 'occupied') NOT NULL DEFAULT 'available'
 );
 
--- Réservations
 CREATE TABLE IF NOT EXISTS reservations (
   id INT AUTO_INCREMENT PRIMARY KEY,
   table_id INT NOT NULL,
@@ -45,7 +41,6 @@ CREATE TABLE IF NOT EXISTS reservations (
   FOREIGN KEY (table_id) REFERENCES restaurant_tables(id) ON DELETE CASCADE
 );
 
--- Commandes
 CREATE TABLE IF NOT EXISTS orders (
   id INT AUTO_INCREMENT PRIMARY KEY,
   table_id INT NOT NULL,
@@ -54,7 +49,6 @@ CREATE TABLE IF NOT EXISTS orders (
   FOREIGN KEY (table_id) REFERENCES restaurant_tables(id) ON DELETE CASCADE
 );
 
--- Lignes de commande
 CREATE TABLE IF NOT EXISTS order_items (
   id INT AUTO_INCREMENT PRIMARY KEY,
   order_id INT NOT NULL,
@@ -65,7 +59,6 @@ CREATE TABLE IF NOT EXISTS order_items (
   FOREIGN KEY (menu_item_id) REFERENCES menu_items(id)
 );
 
--- Inventaire des ingrédients (bonus)
 CREATE TABLE IF NOT EXISTS inventory (
   id INT AUTO_INCREMENT PRIMARY KEY,
   ingredient_name VARCHAR(150) NOT NULL UNIQUE,
